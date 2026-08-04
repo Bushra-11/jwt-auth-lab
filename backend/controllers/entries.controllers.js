@@ -43,6 +43,23 @@ async function myEntries(req, res){
     }
 }
 
+async function getEntryById(req, res){
+    try{
+        const foundEntry = await Entry.findById(req.params.id)
+        if(!foundEntry){
+            return res.status(404).json({ message: 'Entry not found' })
+        }
+        if(!foundEntry.isPublic && req.user._id.toString() !== foundEntry.owner.toString()){
+            return res.status(403).json({ message: "you cant view this entry" })
+        }
+        res.status(200).json(foundEntry)
+
+    }catch(err){
+        console.log(err)
+        res.status(500).json({ message: 'Error getting entry' })
+    }
+}
+
 async function deleteEntry(req, res){
     try{
         const foundEntry = await Entry.findById(req.params.id)
@@ -85,6 +102,7 @@ module.exports = {
     createEntry,
     getAllPublicEntries,
     myEntries,
+    getEntryById,
     deleteEntry,
     updateEntry
 }
