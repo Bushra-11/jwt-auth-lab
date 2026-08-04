@@ -10,7 +10,7 @@ function MyEntries() {
      async function loadEntries() {
             try{
                 const response = await getMyEntries()
-            setEntries(response.data)
+            setEntries(response)
             }catch(err){
                 console.log(err)
             }

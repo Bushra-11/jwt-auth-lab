@@ -9,7 +9,7 @@ function Entries() {
     useEffect(()=>{
         async function loadEntries(){
             const response = await getAllEntries()
-            setEntries(response.data)
+            setEntries(response)
         }
         loadEntries()
     },[])

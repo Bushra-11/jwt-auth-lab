@@ -17,7 +17,7 @@ function EditEntry() {
     useEffect(() => {
         async function loadEntry() {
             const response = await getEntryById(id)
-            const { title, entryBody, isPublic } = response.data
+            const { title, entryBody, isPublic } = response
             setFormData({ title, entryBody, isPublic })
         }
         loadEntry()
